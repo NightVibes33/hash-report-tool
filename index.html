@@ -534,10 +534,11 @@
                 const wordArray = CryptoJS.lib.WordArray.create(e.target.result);
                 setTimeout(() => {
                     if (row) {
+                        const sha3 = CryptoJS.SHA3(wordArray, { outputLength: 256 }).toString();
                         row.querySelector('.md5').innerText = CryptoJS.MD5(wordArray).toString();
                         row.querySelector('.sha256').innerText = CryptoJS.SHA256(wordArray).toString();
-                        row.querySelector('.sha3').innerText = CryptoJS.SHA3(wordArray, { outputLength: 256 }).toString();
-                        logSystemMessage(`SHA-3 calculated for ${file.name}`);
+                        row.querySelector('.sha3').innerText = sha3;
+                        logSystemMessage(`SHA-3 / Keccak-256 for ${file.name}: ${sha3}`);
                     }
                     processQueue();
                 }, 50);
